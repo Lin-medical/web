@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="小林的个人作品集：医学科普、医学手绘笔记与个人成果。">
+  <title>小林的个人网站｜医学、手绘与生活</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --_esther-ds: "esthersjw-v1";
+      --blue: #2B7FD8;
+      --blue-deep: #1E5BA8;
+      --yellow: #F4D758;
+      --yellow-soft: #FFF3CD;
+      --red: #E84A5F;
+      --cream: #fefcf6;
+      --cream-dark: #faf6eb;
+      --paper: #fffdf7;
+      --ink: #1A1A2E;
+      --ink-light: #4A4A5A;
+      --ink-faint: #858590;
+      --dark: #151821;
+      --line: rgba(26, 26, 46, .11);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--yellow); color: var(--ink); }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(100% - 4rem, 1300px); margin-inline: auto; }
+    .section { position: relative; min-height: 100vh; padding: clamp(90px, 12vh, 150px) 0; }
+    .label-caps {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .label-caps::before { content: ''; width: 30px; height: 3px; background: var(--yellow); }
+    .section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(2.2rem, 4.8vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -.04em;
+    }
+    .section-copy { color: var(--ink-light); font-size: clamp(.98rem, 1.35vw, 1.12rem); max-width: 620px; }
+    .hl-yellow { background: linear-gradient(180deg, transparent 60%, rgba(244, 215, 88, .46) 60%); padding: 0 4px; border-radius: 2px; }
+    .tiny-hand { font-family: 'Caveat', 'Noto Sans SC', cursive; color: var(--red); font-size: 1.15rem; }
+
+    nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: .9rem clamp(1.2rem, 4vw, 3.6rem);
+      background: rgba(254, 252, 246, .94);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow .25s ease;
+    }
+    nav.scrolled { box-shadow: 0 8px 28px rgba(26, 26, 46, .07); }
+    .nav-logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; font-family: 'Noto Serif SC', serif; font-weight: 900; white-space: nowrap; }
+    .logo-mark { width: 15px; height: 15px; border-radius: 50%; background: var(--red); box-shadow: 20px 0 0 var(--yellow), 40px 0 0 var(--blue); margin-right: 39px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(.9rem, 2.5vw, 2rem); }
+    .nav-links a { position: relative; text-decoration: none; font-size: .78rem; font-weight: 500; white-space: nowrap; }
+    .nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 3px; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); }
+
+    /* Hero — Sparkles Text */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr .72fr;
+      align-items: center;
+      gap: clamp(42px, 8vw, 120px);
+      width: min(100% - 4rem, 1300px);
+      margin-inline: auto;
+      padding: clamp(115px, 14vh, 170px) 0 clamp(75px, 10vh, 120px);
+    }
+    .hero::before { content: ''; position: absolute; z-index: 0; width: clamp(180px, 24vw, 320px); height: clamp(150px, 21vw, 270px); left: -4%; top: 16%; background-image: radial-gradient(circle, rgba(43, 127, 216, .18) 1.2px, transparent 1.3px); background-size: 24px 24px; clip-path: polygon(0 10%, 88% 0, 100% 78%, 20% 100%); }
+    .hero::after { content: ''; position: absolute; z-index: 0; width: clamp(260px, 40vw, 540px); height: 68%; right: -7%; top: 15%; background: rgba(43, 127, 216, .055); clip-path: polygon(14% 0, 100% 9%, 92% 88%, 23% 100%, 0 62%); }
+    .hero > * { position: relative; z-index: 1; }
+    .hero-copy { grid-column: 1; grid-row: 1; justify-self: start; width: min(100%, 620px); }
+    .hero-line { font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: clamp(2.35rem, 4vw, 4.4rem); line-height: 1.12; letter-spacing: -.05em; }
+    .sparkles-wrap { position: relative; display: inline-block; padding: .06em .18em .12em; margin-inline: -.18em; }
+    .sparkles-text { position: relative; z-index: 1; font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: clamp(3.4rem, 6vw, 6.2rem); color: var(--blue); line-height: 1.02; }
+    .sparkle { position: absolute; z-index: 2; pointer-events: none; animation: sparkle-anim .9s ease-in-out infinite; }
+    @keyframes sparkle-anim { 0%, 100% { opacity: 0; transform: scale(0) rotate(75deg); } 50% { opacity: 1; transform: scale(1) rotate(120deg); } }
+    .portal-links { display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: clamp(16px, 2vw, 24px); margin-top: clamp(32px, 5vh, 54px); max-width: 540px; }
+    .portal-link { display: flex; align-items: center; gap: 14px; min-height: 84px; padding: 10px 12px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: .92rem; border-radius: 20px; transition: transform .22s ease, background-color .22s ease; }
+    .portal-link:hover, .portal-link:focus-visible { transform: translateY(-3px) rotate(-.4deg); background: rgba(255, 253, 247, .72); outline: none; }
+    .portal-link:focus-visible { box-shadow: 0 0 0 3px var(--yellow); }
+    .portal-icon { flex: 0 0 72px; width: 72px; height: 72px; display: grid; place-items: center; padding: 3px; border: 3px solid transparent; border-radius: 50%; background: rgba(255, 243, 205, .76); overflow: hidden; transform: rotate(-3deg); transition: border-color .22s ease, transform .22s ease; }
+    .portal-link:nth-child(2) .portal-icon { transform: rotate(3deg); }
+    .portal-link:nth-child(3) .portal-icon { transform: rotate(-2deg); }
+    .portal-link:hover .portal-icon, .portal-link:focus-visible .portal-icon { border-color: var(--blue); transform: translateY(-2px) rotate(0); }
+    .portal-icon img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+    .portal-label { display: flex; flex-direction: column; line-height: 1.35; }
+    .portal-label small { margin-top: 3px; color: var(--ink-faint); font-family: 'Caveat', 'Noto Sans SC', cursive; font-size: .82rem; font-weight: 500; }
+    .avatar-stage { grid-column: 2; grid-row: 1; position: relative; min-height: 560px; display: grid; place-items: center; isolation: isolate; transform: translateX(clamp(-90px, -5vw, -35px)); }
+    .draggable-character { width: min(78%, 360px); position: relative; left: clamp(-112px, -5.5vw, -68px); z-index: 60; cursor: grab; user-select: none; touch-action: none; transform: translate(var(--drag-x, 0px), var(--drag-y, 0px)); filter: drop-shadow(0 14px 18px rgba(30, 91, 168, .1)); will-change: transform; }
+    .draggable-character:active { cursor: grabbing; }
+    .draggable-character:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px; border-radius: 20px; }
+    .draggable-character img { width: 100%; pointer-events: none; -webkit-user-drag: none; }
+    .spinning-seal { position: absolute; z-index: 3; width: 150px; height: 150px; right: -2%; top: 9%; pointer-events: none; }
+    .spinning-container { position: relative; width: 100%; height: 100%; animation: spinning-text-rotation 12s linear infinite; }
+    .spinning-container span { position: absolute; top: 50%; left: 50%; font-family: 'Noto Sans SC', sans-serif; font-size: .68rem; font-weight: 700; color: var(--blue-deep); transform-origin: center; }
+    @keyframes spinning-text-rotation { to { transform: rotate(360deg); } }
+    .spinning-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; color: var(--ink); font-family: 'Noto Serif SC', serif; font-size: 1.15rem; font-weight: 900; box-shadow: 0 4px 16px rgba(26, 26, 46, .08); }
+    #_coolMode_effect { overflow: hidden; position: fixed; inset: 0; pointer-events: none; z-index: 2147483647; }
+
+    /* 01 小林医学说 — Morphing Text + Hover Reveal */
+    .medical { min-height: auto; padding: clamp(64px, 8vh, 92px) 0; background: var(--dark); color: #f3efe3; overflow: hidden; }
+    .medical::before { content: 'MEDICAL'; position: absolute; right: -2vw; top: 5vh; font-family: 'Fraunces', serif; font-size: clamp(7rem, 20vw, 18rem); font-style: italic; opacity: .025; line-height: .8; }
+    .medical::after { content: ''; position: absolute; left: -40px; bottom: 8%; width: 260px; height: 230px; background-image: radial-gradient(circle, rgba(244, 215, 88, .25) 1.1px, transparent 1.2px); background-size: 22px 22px; clip-path: polygon(0 9%, 91% 0, 100% 79%, 18% 100%); opacity: .42; }
+    .medical .container { position: relative; z-index: 1; }
+    .medical-head { display: grid; grid-template-columns: .72fr 1fr; gap: clamp(40px, 7vw, 100px); align-items: end; margin-bottom: clamp(26px, 4vw, 42px); }
+    .medical .label-caps { color: var(--yellow); }
+    .medical .section-copy { color: #bec1cb; }
+    .medical-morph-row { position: relative; display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: clamp(24px, 4vw, 52px); padding: clamp(20px, 2.7vw, 34px); margin-bottom: clamp(24px, 3vw, 38px); background: #1a1f2c; overflow: hidden; }
+    .medical-morph-row::after { content: '01'; position: absolute; right: 24px; bottom: -34px; font-family: 'Fraunces', serif; font-size: clamp(6rem, 13vw, 11rem); color: var(--yellow); opacity: .045; line-height: 1; }
+    .morph-intro { position: relative; z-index: 2; }
+    .morph-intro span { color: var(--yellow); font-family: 'Caveat', cursive; font-size: 1.1rem; }
+    .morph-intro h3 { margin-top: .35rem; font-family: 'Noto Serif SC', serif; font-size: clamp(1.25rem, 2vw, 1.85rem); line-height: 1.35; }
+    .morph-container { position: relative; z-index: 2; width: 100%; height: clamp(68px, 8vw, 94px); filter: url(#medical-morph-threshold) blur(.6px); }
+    .morph-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-start; font-family: 'Noto Serif SC', serif; font-size: clamp(2.35rem, 4.5vw, 4.5rem); font-weight: 900; color: var(--yellow); white-space: nowrap; }
+    .video-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.35vw, 18px); }
+    .video-card { position: relative; aspect-ratio: 16 / 9; overflow: hidden; color: var(--cream); background: #202634; }
+    .video-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #202634; }
+    .video-index { position: absolute; z-index: 3; left: 12px; top: 12px; padding: .28rem .55rem; background: rgba(21, 24, 33, .9); color: var(--yellow); font-family: 'Fraunces', serif; font-size: .72rem; font-weight: 700; letter-spacing: .08em; }
+    .video-overlay { position: absolute; z-index: 4; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .55rem; padding: clamp(12px, 1.4vw, 20px); border: 0; background: rgba(30, 91, 168, 0); color: var(--cream); text-align: center; cursor: pointer; transition: background-color .35s ease; }
+    .video-card:hover .video-overlay, .video-overlay:focus-visible { background: rgba(30, 91, 168, .94); outline: none; }
+    .video-overlay .video-play-icon { display: grid; place-items: center; width: clamp(38px, 3.8vw, 50px); aspect-ratio: 1; border-radius: 50%; background: var(--yellow); color: var(--dark); font-family: sans-serif; font-size: .9rem; box-shadow: 0 8px 24px rgba(0, 0, 0, .22); transition: transform .3s ease; }
+    .video-card:hover .video-play-icon, .video-overlay:focus-visible .video-play-icon { transform: scale(1.08); }
+    .video-overlay-copy { display: flex; flex-direction: column; align-items: center; gap: .45rem; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
+    .video-card:hover .video-overlay-copy, .video-overlay:focus-visible .video-overlay-copy { opacity: 1; transform: translateY(0); }
+    .video-overlay strong { font-family: 'Noto Serif SC', serif; font-size: clamp(.88rem, 1.2vw, 1.08rem); line-height: 1.35; }
+    .video-overlay p { display: none; }
+    .video-overlay span { color: var(--yellow); font-family: 'Caveat', cursive; font-size: .92rem; }
+
+    .video-modal[hidden] { display: none; }
+    .video-modal { position: fixed; z-index: 300; inset: 0; display: grid; place-items: center; padding: clamp(16px, 3vw, 42px); background: rgba(13, 17, 23, .9); }
+    .video-modal-dialog { position: relative; width: min(94vw, 1120px); }
+    .video-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; color: var(--cream); }
+    .video-modal-head h3 { font-family: 'Noto Serif SC', serif; font-size: clamp(1.05rem, 2vw, 1.45rem); }
+    .video-modal-close { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .7rem; border: 0; background: var(--yellow); color: var(--dark); font: 700 .78rem/1 'Noto Sans SC', sans-serif; cursor: pointer; }
+    .video-modal-player { display: block; width: 100%; max-height: calc(100vh - 120px); aspect-ratio: 16 / 9; background: #0d1117; }
+    body.video-modal-open { overflow: hidden; }
+
+    @media (hover: none) {
+      .video-overlay { justify-content: flex-end; background: linear-gradient(180deg, transparent 44%, rgba(21, 24, 33, .86)); }
+      .video-play-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+      .video-overlay-copy { align-self: stretch; align-items: flex-start; opacity: 1; transform: none; text-align: left; }
+      .video-overlay-copy p { display: none; }
+    }
+
+    /* 02 手绘笔记 — Filter + Arrow Carousel */
+    .notes { min-height: 100svh; padding: clamp(72px, 8vh, 92px) 0 clamp(32px, 4vh, 48px); background: radial-gradient(circle at 90% 12%, rgba(244, 215, 88, .2), rgba(244, 215, 88, 0) 29%), var(--cream); }
+    .notes .section-title { font-size: clamp(2rem, 3.8vw, 3.8rem); }
+    .notes .section-copy { max-width: 560px; font-size: clamp(.86rem, 1.05vw, 1rem); }
+    .notes-head { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(34px, 6vw, 82px); align-items: end; margin-bottom: clamp(16px, 2.4vh, 24px); }
+    .notes-wechat-link { display: inline-flex; align-items: center; gap: .45rem; margin-top: .65rem; color: var(--blue-deep); text-decoration: none; font-size: .76rem; font-weight: 700; border-bottom: 3px solid var(--yellow); }
+    .notes-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: clamp(10px, 1.5vh, 14px); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-tag { padding: 5px 14px; border: 0; border-radius: 20px; background: rgba(26, 26, 46, .06); color: var(--ink-light); font-family: 'Noto Sans SC', sans-serif; font-size: .74rem; font-weight: 700; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+    .filter-tag:hover:not(.active) { background: rgba(43, 127, 216, .11); transform: translateY(-1px); }
+    .filter-tag.active { background: var(--blue); color: var(--cream); }
+    .notes-counter { color: var(--ink-faint); font-family: 'Caveat', cursive; font-size: 1rem; }
+    .notes-carousel { position: relative; width: min(100%, 940px); margin-inline: auto; }
+    .notes-viewport { overflow: hidden; background: var(--paper); box-shadow: 0 14px 42px rgba(26, 26, 46, .09); }
+    .notes-track { display: flex; transition: transform .42s cubic-bezier(.16, 1, .3, 1); }
+    .note-slide { flex: 0 0 100%; min-width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: clamp(16px, 2vw, 24px); align-items: center; padding: clamp(12px, 1.6vw, 18px); }
+    .note-slide img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; }
+    .note-slide-meta { padding-right: clamp(6px, 1.5vw, 16px); }
+    .note-category { display: inline-block; margin-bottom: .55rem; padding: .22rem .62rem; border-radius: 99px; background: rgba(43, 127, 216, .1); color: var(--blue); font-size: .66rem; font-weight: 700; }
+    .note-slide-meta h3 { font-family: 'Noto Serif SC', serif; font-size: clamp(1.08rem, 1.7vw, 1.45rem); line-height: 1.35; }
+    .note-slide-meta p { margin-top: .45rem; color: var(--ink-light); font-size: .76rem; }
+    .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(8px, 1.2vh, 12px); }
+    .carousel-arrow { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--blue); background: transparent; color: var(--blue); font-family: 'Noto Sans SC', sans-serif; font-size: .9rem; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+    .carousel-arrow:hover, .carousel-arrow:focus-visible { background: var(--blue); color: var(--cream); transform: translateY(-2px); outline: none; }
+    .carousel-dots { display: flex; align-items: center; gap: 8px; }
+    .carousel-dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(43, 127, 216, .28); cursor: pointer; transition: transform .2s ease, background-color .2s ease; }
+    .carousel-dot.active { background: var(--blue); transform: scale(1.35); }
+
+    /* 03 个人成果 — Hover Reveal Cards */
+    .achievements { min-height: 100svh; padding: clamp(72px, 8vh, 92px) 0 clamp(34px, 5vh, 56px); background: var(--cream-dark); overflow: hidden; }
+    .achievements::after { content: 'WORK'; position: absolute; right: -1vw; bottom: -4vw; font-family: 'Fraunces', serif; font-style: italic; font-size: clamp(8rem, 24vw, 20rem); color: var(--blue); opacity: .035; line-height: .8; pointer-events: none; }
+    .achievements .section-title { font-size: clamp(2rem, 3.8vw, 3.9rem); }
+    .achievements .section-copy { max-width: 570px; font-size: clamp(.86rem, 1.05vw, 1rem); }
+    .achieve-head { display: flex; align-items: end; justify-content: space-between; gap: clamp(28px, 5vw, 64px); margin-bottom: clamp(20px, 3vh, 32px); }
+    .achievement-cards { position: relative; z-index: 1; display: grid; grid-template-columns: 1.28fr .72fr; gap: clamp(18px, 2.5vw, 32px); }
+    .achievement-reveal-card { position: relative; min-height: clamp(330px, 48vh, 440px); overflow: hidden; background: var(--paper); box-shadow: 0 14px 38px rgba(26, 26, 46, .08); }
+    .achievement-card-front { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 3vw, 38px); }
+    .achievement-card-front::after { content: ''; position: absolute; right: -52px; bottom: -64px; width: 210px; height: 210px; border: 40px solid var(--yellow); border-radius: 50%; opacity: .9; }
+    .achievement-reveal-card--fund .achievement-card-front::after { border-color: var(--blue); }
+    .achievement-kicker { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--blue-deep); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .achievement-reveal-card--fund .achievement-kicker { color: #9a7600; }
+    .achievement-count { position: relative; z-index: 1; font-family: 'Fraunces', serif; font-size: clamp(5.4rem, 10vw, 8rem); font-weight: 600; line-height: .8; color: var(--blue); letter-spacing: -.08em; }
+    .achievement-reveal-card--fund .achievement-count { color: var(--red); }
+    .achievement-front-copy { position: relative; z-index: 1; }
+    .achievement-front-copy h3 { font-family: 'Noto Serif SC', serif; font-size: clamp(1.75rem, 3.2vw, 3rem); line-height: 1.1; }
+    .achievement-front-copy p { margin-top: .55rem; color: var(--ink-light); font-size: .8rem; }
+    .achievement-card-toggle { position: absolute; z-index: 2; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer; }
+    .achievement-card-toggle:focus-visible { outline: 4px solid var(--yellow); outline-offset: -8px; }
+    .achievement-overlay { position: absolute; z-index: 3; inset: 0; display: flex; flex-direction: column; padding: clamp(20px, 2.5vw, 32px); background: var(--blue-deep); color: var(--cream); opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+    .achievement-reveal-card--fund .achievement-overlay { background: #9a7600; }
+    .achievement-reveal-card:hover .achievement-overlay, .achievement-reveal-card.is-open .achievement-overlay { opacity: 1; pointer-events: auto; }
+    .achievement-overlay-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: .65rem; border-bottom: 1px solid rgba(254, 252, 246, .24); }
+    .achievement-overlay-head h3 { font-family: 'Noto Serif SC', serif; font-size: clamp(1.25rem, 2vw, 1.8rem); }
+    .achievement-overlay-head span { color: var(--yellow); font-family: 'Caveat', 'Noto Sans SC', cursive; font-size: .95rem; }
+    .achievement-list { counter-reset: achievement-item; list-style: none; min-height: 0; margin-top: .65rem; padding: 0 .7rem 0 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--yellow) rgba(254, 252, 246, .16); }
+    .achievement-list li { position: relative; counter-increment: achievement-item; padding: .62rem 0 .62rem 2.25rem; border-bottom: 1px solid rgba(254, 252, 246, .16); color: rgba(254, 252, 246, .92); font-size: clamp(.69rem, .78vw, .76rem); line-height: 1.55; text-align: left; }
+    .achievement-list li::before { content: counter(achievement-item, decimal-leading-zero); position: absolute; left: 0; top: .6rem; color: var(--yellow); font-family: 'Fraunces', serif; font-weight: 600; }
+    .achievement-list li:last-child { border-bottom: 0; }
+    .achievement-reveal-hint { margin-top: .55rem; color: var(--ink-faint); font-family: 'Caveat', 'Noto Sans SC', cursive; font-size: .9rem; text-align: right; }
+
+    /* 04 个人介绍 — Avatar Cluster + Portrait Split Quote */
+    .about { min-height: 100svh; padding: 0; background: var(--cream); overflow: hidden; }
+    .about-split { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); min-height: 100svh; }
+    .about-portrait { position: relative; min-height: 100svh; display: grid; place-items: center; padding: clamp(48px, 6vw, 88px); background: var(--cream-dark); overflow: hidden; isolation: isolate; }
+    .about-portrait::before { content: ''; position: absolute; z-index: 0; left: 3%; top: 9%; width: 42%; height: 34%; background-image: radial-gradient(circle, rgba(43, 127, 216, .22) 1.2px, transparent 1.3px); background-size: 20px 20px; transform: rotate(-3deg); }
+    .about-portrait::after { content: ''; position: absolute; z-index: 0; right: -115px; bottom: -130px; width: 330px; height: 330px; border: 40px solid var(--blue); border-radius: 50%; opacity: .9; }
+    .about-avatar-cluster { position: relative; z-index: 2; width: clamp(175px, 17vw, 240px); aspect-ratio: 1; }
+    .about-avatar-cluster::before { content: ''; position: absolute; z-index: 0; inset: -23px; border: 3px dashed rgba(43, 127, 216, .32); border-radius: 50%; animation: about-ring-rotation 16s linear infinite; }
+    .about-avatar-cluster::after { content: ''; position: absolute; z-index: 1; inset: -7px; border: 11px solid var(--yellow); border-radius: 50%; }
+    @keyframes about-ring-rotation { from { transform: rotate(-5deg); } to { transform: rotate(355deg); } }
+    .about-portrait-main { position: relative; z-index: 2; width: 100%; height: 100%; border-radius: 50%; object-fit: contain; object-position: center; background: var(--paper); box-shadow: 0 18px 44px rgba(26, 26, 46, .12); }
+    .about-copy { position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(54px, 6vw, 88px) clamp(42px, 6vw, 92px); }
+    .about-copy::after { content: 'ABOUT'; position: absolute; right: -1vw; bottom: 2vh; font-family: 'Fraunces', serif; font-size: clamp(7rem, 17vw, 15rem); font-style: italic; color: var(--blue); opacity: .035; line-height: .8; pointer-events: none; }
+    .about-copy > * { position: relative; z-index: 1; }
+    .about .section-title { margin-top: .2rem; font-size: clamp(2rem, 3.8vw, 3.8rem); }
+    .portrait-quote { position: relative; margin-top: clamp(22px, 3.2vw, 38px); padding-top: clamp(30px, 3.5vw, 42px); }
+    .portrait-quote::before { content: '\201C'; position: absolute; left: -6px; top: -28px; font-family: 'Fraunces', serif; font-size: clamp(5rem, 8vw, 7rem); line-height: 1; color: var(--yellow); }
+    .portrait-quote-line { font-family: 'Noto Serif SC', serif; font-size: clamp(1.12rem, 1.65vw, 1.5rem); font-weight: 700; line-height: 1.72; color: var(--ink); }
+    .portrait-quote-source { margin-top: .7rem; color: var(--blue-deep); font-family: 'Caveat', 'Noto Sans SC', cursive; font-size: .92rem; font-weight: 700; letter-spacing: .08em; }
+    .about-story { max-width: 650px; margin-top: clamp(18px, 2vw, 26px); color: var(--ink-light); font-size: clamp(.86rem, 1vw, .98rem); line-height: 1.82; }
+    .about-invite { display: inline-flex; align-items: center; align-self: flex-start; gap: .7rem; margin-top: clamp(18px, 2vw, 26px); padding: .48rem .85rem; background: var(--yellow); color: var(--ink); font-family: 'Caveat', 'Noto Sans SC', cursive; font-size: .98rem; font-weight: 700; transform: rotate(-1deg); }
+    .about-invite::before { content: '✦'; color: var(--red); }
+    .about-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; width: min(100%, 720px); margin-top: clamp(14px, 1.6vw, 20px); }
+    .about-channel { display: flex; flex-direction: column; align-items: flex-start; gap: .42rem; min-width: 0; padding: .72rem .78rem; background: var(--paper); box-shadow: 0 3px 14px rgba(26, 26, 46, .055); }
+    .about-channel-platform { display: inline-flex; padding: .16rem .52rem; border-radius: 99px; font-size: .62rem; font-weight: 700; white-space: nowrap; }
+    .about-channel-platform--red { background: rgba(232, 74, 95, .11); color: #bd3045; }
+    .about-channel-platform--blue { background: rgba(43, 127, 216, .11); color: var(--blue-deep); }
+    .about-channel-platform--yellow { background: rgba(244, 215, 88, .3); color: #856e00; }
+    .about-channel strong { font-family: 'Noto Serif SC', serif; font-size: clamp(.7rem, .8vw, .8rem); line-height: 1.45; overflow-wrap: anywhere; }
+
+    footer { background: var(--dark); color: #aeb2bf; padding: 1rem 2rem; text-align: center; font-size: .68rem; letter-spacing: .04em; }
+
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .72s cubic-bezier(.16, 1, .3, 1), transform .72s cubic-bezier(.16, 1, .3, 1); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+    .reveal-d3 { transition-delay: .3s; }
+
+    @media (max-width: 900px) {
+      .container, .hero { width: min(100% - 3rem, 760px); }
+      .hero, .medical-head, .medical-body, .notes-head, .about-split { grid-template-columns: 1fr; }
+      .hero { padding-top: 125px; }
+      .hero-copy, .avatar-stage { grid-column: 1; grid-row: auto; }
+      .hero-copy { justify-self: center; width: min(100%, 620px); }
+      .avatar-stage { min-height: 470px; transform: none; }
+      .draggable-character { left: 0; width: min(76vw, 320px); }
+      .spinning-seal { right: 6%; top: 5%; transform: scale(.86); }
+      .medical-morph-row { grid-template-columns: 1fr; }
+      .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .medical-feature { min-height: 420px; }
+      .note-slide { grid-template-columns: 1fr; }
+      .note-slide-meta { padding: 0 6px 8px; }
+      .achieve-head { align-items: start; flex-direction: column; }
+      .achievement-cards { grid-template-columns: 1fr; }
+      .achievement-reveal-card { min-height: 560px; }
+      .about-portrait { min-height: 620px; max-height: none; }
+      .about-avatar-cluster { width: min(38vw, 240px); }
+      .about-copy { padding-block: clamp(72px, 9vh, 110px); }
+    }
+    @media (max-width: 700px) {
+      body { font-size: 15px; }
+      .container, .hero { width: min(100% - 2rem, 620px); }
+      nav { align-items: flex-start; padding-inline: 1rem; }
+      .logo-mark { display: none; }
+      .nav-logo { font-size: .86rem; }
+      .nav-links { max-width: 270px; flex-wrap: wrap; justify-content: flex-end; gap: .55rem .85rem; }
+      .nav-links a { font-size: .67rem; }
+      .hero-line { font-size: clamp(2.15rem, 11vw, 3.4rem); }
+      .sparkles-text { font-size: clamp(3.4rem, 19vw, 5.5rem); }
+      .portal-links { grid-template-columns: 1fr 1fr; }
+      .portal-link { gap: 10px; padding-inline: 4px; font-size: .82rem; }
+      .portal-icon { flex-basis: 54px; width: 54px; height: 54px; }
+      .avatar-stage { min-height: 390px; }
+      .video-grid { grid-template-columns: 1fr; width: min(100%, 420px); margin-inline: auto; }
+      .morph-text { font-size: clamp(2.15rem, 12vw, 4rem); white-space: normal; }
+      .notes-toolbar { align-items: flex-start; }
+      .about-portrait { min-height: 520px; padding: 70px 54px; }
+      .about-avatar-cluster { width: min(50vw, 220px); }
+      .about-copy { padding-inline: 1.4rem; }
+      .about-channels { grid-template-columns: 1fr; }
+      .about-channel { flex-direction: row; align-items: center; }
+    }
+    @media (hover: none) {
+      .achievement-reveal-card:hover .achievement-overlay { opacity: 0; pointer-events: none; }
+      .achievement-reveal-card.is-open .achievement-overlay { opacity: 1; pointer-events: auto; }
+      .achievement-reveal-hint { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .sparkle { display: none; }
+      .spinning-container { animation: none; }
+      .about-avatar-cluster::before { animation: none; }
+      .notes-track, .cta, .nav-links a::after { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="主导航">
+    <a class="nav-logo" href="#home"><span class="logo-mark" aria-hidden="true"></span>小林的作品集</a>
+    <div class="nav-links">
+      <a href="#medical">小林医学说</a>
+      <a href="#notes">手绘笔记</a>
+      <a href="#achievements">个人成果</a>
+      <a href="#about">个人介绍</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="avatar-stage reveal reveal-d1">
+        <div class="draggable-character" data-draggable-character tabindex="0" role="img" aria-label="坐在电脑前工作、可以拖动的小林手绘人物形象">
+          <img src="assets/xiaolin-working-at-computer-v5.png" alt="蜡笔手绘风格的小林穿蓝色工作服，在暖木书桌前使用电脑并喝咖啡">
+        </div>
+        <div class="spinning-seal" aria-hidden="true">
+          <div class="spinning-container" data-spinning-text="医学 · 手绘 · 生活 · 创作 · "></div>
+          <div class="spinning-center">林</div>
+        </div>
+      </div>
+      <div class="hero-copy reveal">
+        <h1 class="hero-line">你好，我是
+          <span class="sparkles-wrap" data-sparkle-colors="#F4D758,#F4D758,#E84A5F">
+            <span class="sparkles-text">小林</span>
+          </span>。
+        </h1>
+        <div class="portal-links" role="navigation" aria-label="作品集版块入口">
+          <a class="portal-link" href="#medical" data-cool="true">
+            <span class="portal-icon" aria-hidden="true"><img src="assets/world-avatar-medical-whiteboard.png" alt=""></span>
+            <span class="portal-label">小林医学说<small>Medical stories</small></span>
+          </a>
+          <a class="portal-link" href="#notes" data-cool="true">
+            <span class="portal-icon" aria-hidden="true"><img src="assets/world-avatar-notes.jpg" alt=""></span>
+            <span class="portal-label">小林手绘笔记<small>Visual notes</small></span>
+          </a>
+          <a class="portal-link" href="#achievements" data-cool="true">
+            <span class="portal-icon" aria-hidden="true"><img src="assets/world-avatar-daily.jpg" alt=""></span>
+            <span class="portal-label">个人成果<small>Selected work</small></span>
+          </a>
+          <a class="portal-link" href="#about" data-cool="true">
+            <span class="portal-icon" aria-hidden="true"><img src="assets/world-avatar-ideas.jpg" alt=""></span>
+            <span class="portal-label">个人介绍<small>About Xiaolin</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section medical" id="medical">
+      <div class="container">
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+          <defs><filter id="medical-morph-threshold"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter></defs>
+        </svg>
+        <div class="medical-head reveal">
+          <div><span class="label-caps">Column 01</span><h2 class="section-title">小林医学说</h2></div>
+          <p class="section-copy">我做这个栏目的想法很简单：医学不该只有专业人士才听得懂。我希望把难懂的知识讲得有趣、清楚一点，让大家遇到身体问题时，少一点困惑，多一点判断。</p>
+        </div>
+        <div class="medical-morph-row reveal reveal-d1">
+          <div class="morph-intro"><span>What I talk about</span><h3>从大家真的会遇到的问题开始，把医学讲得有趣，也讲得懂。</h3></div>
+          <div class="morph-container" data-morph-texts="身体信号,检查报告,日常健康,就医判断">
+            <span class="morph-text"></span><span class="morph-text"></span>
+          </div>
+        </div>
+        <div class="video-grid" aria-label="小林医学说视频作品">
+          <article class="video-card reveal reveal-d1">
+            <img class="video-cover" src="assets/video-cover-traveler-fever.jpg" alt="旅行者热视频封面">
+            <span class="video-index">01</span>
+            <button class="video-overlay" type="button" data-video-play data-video-src="assets/videos/traveler-fever.mp4" data-video-poster="assets/video-cover-traveler-fever.jpg" data-video-title="旅行者热" aria-label="放大播放旅行者热">
+              <span class="video-play-icon" aria-hidden="true">▶</span>
+              <span class="video-overlay-copy"><strong>旅行者热</strong><span>点击放大播放</span></span>
+            </button>
+          </article>
+          <article class="video-card reveal reveal-d2">
+            <img class="video-cover" src="assets/video-cover-lychee-hypoglycemia.png" alt="荔枝低血糖视频封面">
+            <span class="video-index">02</span>
+            <button class="video-overlay" type="button" data-video-play data-video-src="assets/videos/lychee-hypoglycemia.mp4" data-video-poster="assets/video-cover-lychee-hypoglycemia.png" data-video-title="荔枝这么甜，怎么还会低血糖？" aria-label="放大播放荔枝低血糖">
+              <span class="video-play-icon" aria-hidden="true">▶</span>
+              <span class="video-overlay-copy"><strong>荔枝这么甜，怎么还会低血糖？</strong><span>点击放大播放</span></span>
+            </button>
+          </article>
+          <article class="video-card reveal reveal-d2">
+            <img class="video-cover" src="assets/video-cover-nosebleed.png" alt="流鼻血处理视频封面">
+            <span class="video-index">03</span>
+            <button class="video-overlay" type="button" data-video-play data-video-src="assets/videos/nosebleed.mp4" data-video-poster="assets/video-cover-nosebleed.png" data-video-title="流鼻血时，千万别再仰头了" aria-label="放大播放流鼻血处理视频">
+              <span class="video-play-icon" aria-hidden="true">▶</span>
+              <span class="video-overlay-copy"><strong>流鼻血时，千万别再仰头了</strong><span>点击放大播放</span></span>
+            </button>
+          </article>
+          <article class="video-card reveal reveal-d3">
+            <img class="video-cover" src="assets/video-cover-stool.png" alt="为什么医生想看你的大便视频封面">
+            <span class="video-index">04</span>
+            <button class="video-overlay" type="button" data-video-play data-video-src="assets/videos/stool-check.mp4" data-video-poster="assets/video-cover-stool.png" data-video-title="为什么医生想看你的大便？" aria-label="放大播放为什么医生想看你的大便">
+              <span class="video-play-icon" aria-hidden="true">▶</span>
+              <span class="video-overlay-copy"><strong>为什么医生想看你的大便？</strong><span>点击放大播放</span></span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="video-modal" data-video-modal hidden role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+      <div class="video-modal-dialog">
+        <div class="video-modal-head">
+          <h3 id="video-modal-title">视频播放</h3>
+          <button class="video-modal-close" type="button" data-video-close aria-label="关闭视频播放器"><span aria-hidden="true">×</span> 关闭</button>
+        </div>
+        <video class="video-modal-player" data-video-modal-player controls playsinline preload="metadata">您的浏览器暂不支持播放此视频。</video>
+      </div>
+    </div>
+
+    <section class="section notes" id="notes">
+      <div class="container">
+        <div class="notes-head reveal">
+          <div><span class="label-caps">Column 02</span><h2 class="section-title">小林医学手绘笔记</h2><a class="notes-wechat-link" href="https://mp.weixin.qq.com/s/v0O60caNarB6VaS5b8sW_g" target="_blank" rel="noopener noreferrer">查看公众号合集 <span aria-hidden="true">↗</span></a></div>
+          <p class="section-copy">这里收录我医学考点手绘系列，让复习不只是“多看几遍”，而是重新理解一遍。</p>
+        </div>
+        <div class="notes-toolbar reveal reveal-d1">
+          <div class="filter-bar" role="group" aria-label="手绘笔记分类筛选">
+            <button class="filter-tag active" type="button" data-note-filter="血液" aria-pressed="true">血液</button>
+            <button class="filter-tag" type="button" data-note-filter="体液" aria-pressed="false">体液</button>
+            <button class="filter-tag" type="button" data-note-filter="免疫" aria-pressed="false">免疫</button>
+            <button class="filter-tag" type="button" data-note-filter="微生物" aria-pressed="false">微生物</button>
+          </div>
+          <span class="notes-counter" data-notes-counter>01 / 04</span>
+        </div>
+        <div class="notes-carousel reveal reveal-d2" data-notes-carousel tabindex="0" aria-label="医学手绘笔记轮播">
+          <div class="notes-viewport">
+            <div class="notes-track" data-notes-track>
+              <article class="note-slide" data-note-category="血液">
+                <img src="assets/note-hematopoiesis.png" alt="造血干细胞分化树医学手绘笔记">
+                <div class="note-slide-meta"><span class="note-category">血液</span><h3>造血干细胞分化树</h3><p>从一颗干细胞出发，理清髓系与淋系细胞的分化路径。</p></div>
+              </article>
+              <article class="note-slide" data-note-category="体液">
+                <img src="assets/note-serous-fluid.png" alt="浆膜腔液漏出与渗出医学手绘笔记">
+                <div class="note-slide-meta"><span class="note-category">体液</span><h3>浆膜腔液：漏出与渗出</h3><p>对照形成机制、常见病因和判断线索，建立完整比较框架。</p></div>
+              </article>
+              <article class="note-slide" data-note-category="免疫">
+                <img src="assets/note-hypersensitivity.png" alt="四型超敏反应医学手绘笔记">
+                <div class="note-slide-meta"><span class="note-category">免疫</span><h3>四型超敏反应</h3><p>把机制、介质、时间与典型例子放在一张图里理解。</p></div>
+              </article>
+              <article class="note-slide" data-note-category="微生物">
+                <img src="assets/note-bacterial-structure.png" alt="细菌形态结构总览医学手绘笔记">
+                <div class="note-slide-meta"><span class="note-category">微生物</span><h3>细菌形态结构总览</h3><p>从形态、结构到功能，串起染色、致病性与耐受性的联系。</p></div>
+              </article>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-arrow" type="button" data-notes-prev aria-label="上一张手绘笔记">←</button>
+            <div class="carousel-dots" aria-label="选择手绘笔记">
+              <button class="carousel-dot active" type="button" data-note-dot="0" aria-label="第1张：血液"></button>
+              <button class="carousel-dot" type="button" data-note-dot="1" aria-label="第2张：体液"></button>
+              <button class="carousel-dot" type="button" data-note-dot="2" aria-label="第3张：免疫"></button>
+              <button class="carousel-dot" type="button" data-note-dot="3" aria-label="第4张：微生物"></button>
+            </div>
+            <button class="carousel-arrow" type="button" data-notes-next aria-label="下一张手绘笔记">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section achievements" id="achievements">
+      <div class="container achieve-head reveal">
+        <div><span class="label-caps">Selected progress</span><h2 class="section-title">个人成果</h2></div>
+        <p class="section-copy">这里整理了我参与并完成的科研工作，包括 SCI 论文与基金课题。正面是成果概览，悬停或点击卡片，可以查看完整内容。</p>
+      </div>
+      <div class="container achievement-cards" aria-label="个人科研成果">
+        <article class="achievement-reveal-card reveal reveal-d1" data-achievement-card>
+          <div class="achievement-card-front">
+            <div class="achievement-kicker"><span>Research papers</span><span>2018—2026</span></div>
+            <div class="achievement-count">15</div>
+            <div class="achievement-front-copy"><h3>SCI 论文</h3><p>跨越肾脏病、代谢、免疫、肿瘤与基因工程等研究方向。</p></div>
+          </div>
+          <button class="achievement-card-toggle" type="button" data-achievement-open aria-expanded="false" aria-label="查看15篇SCI论文"></button>
+          <div class="achievement-overlay">
+            <div class="achievement-overlay-head"><div><span>Selected publications</span><h3>SCI 论文</h3></div></div>
+            <ol class="achievement-list">
+              <li>Lin J, Liang F, Liu Y, Shen Z, Li X. HLA-A drives diabetic retinopathy pathogenesis: multi-omics integration reveals resveratrol's therapeutic potential via immunomodulation. J Transl Med. 2025 Nov 18;23(1):1311.</li>
+              <li>Lin JQ, Cao YS, Li YT, Ai CH, Lin ZQ, Ao JC, Lin QQ, Li HB, Liang JF, Jiang LX. Broadening the PAM scope and expanding the functional temperature range of Cas12a through structure-guided engineering. Microchemical Journal. DOI: 10.1016/j.microc.2026.117532.</li>
+              <li>Lin J, Chen H, Yang M, Chen L, Li X. Genomics of dendritic cell pyruvate metabolism reveals stage-associated circulating immune signatures in diabetic retinopathy. Exp Eye Res. 2026 Jun 10;270:111116.</li>
+              <li>Lin J, Zheng Y, Shen Z, Liu Q, Liang F, He F, Li X, Xiong F. TEAD4 Drives SKCM Progression Through COL1A2 Transcriptional Activation and Modulation of AKT/mTOR Signalling and Necroptosis-Related Phenotypes. Exp Dermatol. 2026 Jun;35(6):e70288.</li>
+              <li>Lin J, Wu Z, Zheng Y, Shen Z, Gan Z, Ma S, Liu Y, Xiong F. Plasma-derived exosomal miRNA profiles reveal potential epigenetic pathogenesis of premature ovarian failure. Hum Genet. 2023 Dec 6.</li>
+              <li>Lin J, Ye Y, Shang X, Zhang Y, Wei X, Xu X. TEA domain transcription factor 4 modulates repression of fetal haemoglobin by direct binding to the γ-globin gene promoters. Br J Haematol. 2021 Dec;195(5):764-769.</li>
+              <li>Lin J, Lin Y, Jian X, Li X. Multi-gene anoikis signature combined with tumor microenvironment stratifies prognosis in cutaneous melanoma with experimental validation of PTK6. Gene. 2025 Sep 20;966:149686.</li>
+              <li>Lin J, Lin Y, Li X, He F, Gao Q, Wang Y, Huang Z, Xiong F. Uncovering the Role of Anoikis-Related Genes in Modulating Immune Infiltration and Pathogenesis of Diabetic Kidney Disease. J Inflamm Res. 2024 Jul 24;17:4975-4991.</li>
+              <li>Lin J, Li X, Lin Y, Huang Z, He F, Xiong F. Unveiling FOS as a Potential Diagnostic Biomarker and Emetine as a Prospective Therapeutic Agent for Diabetic Nephropathy. J Inflamm Res. 2023 Dec 13.</li>
+              <li>Gao H, Lin J, Xiong F, Yu Z, Pan S, Huang Y. Urinary Microbial and Metabolomic Profiles in Kidney Stone Disease. Front Cell Infect Microbiol. 2022 Sep 5.</li>
+              <li>Li X, Lin J, Lin Y, Huang Z, Pan Y, Cui P, Yu C, Cai C, Xia J. Hydrogen sulfide protects against acetaminophen-induced acute liver injury by inhibiting apoptosis via the JNK/MAPK signaling pathway. J Cell Biochem. 2019 Mar;120(3):4385-4397.</li>
+              <li>Lin J, Li X, Lin Y, Huang Z, Wu W. Exogenous sodium hydrosulfide protects against high glucose-induced injury and inflammation in human umbilical vein endothelial cells by inhibiting necroptosis via the p38 MAPK signaling pathway. Mol Med Rep. 2021 Jan;23(1):67.</li>
+              <li>Lin J, Chen M, Liu D, Guo R, Lin K, Deng H, Zhi X, Zhang W, Feng J, Wu W. Exogenous hydrogen sulfide protects human umbilical vein endothelial cells against high glucose-induced injury by inhibiting the necroptosis pathway. Int J Mol Med. 2018 Mar;41(3):1477-1486.</li>
+              <li>Yan L, Jiaqiong L, Yue G, Xiaoyong L, Xuexian T, Ming L, Yinglan L, Xinxue L, Zena H. Atorvastatin protects against contrast-induced acute kidney injury via upregulation of endogenous hydrogen sulfide. Ren Fail. 2020 Nov;42(1):270-281.</li>
+              <li>Li X, Lin J, Pan Y, Cui P, Xia J. Identification of a Liver Progenitor Cell-Related Genes Signature Predicting Overall Survival for Hepatocellular Carcinoma. Technol Cancer Res Treat. 2021 Jan-Dec;20:15330338211041425.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="achievement-reveal-card achievement-reveal-card--fund reveal reveal-d2" data-achievement-card>
+          <div class="achievement-card-front">
+            <div class="achievement-kicker"><span>Research grants</span><span>2022 / 2024</span></div>
+            <div class="achievement-count">02</div>
+            <div class="achievement-front-copy"><h3>基金课题</h3><p>围绕慢性肾脏病与糖尿病肾病机制开展研究。</p></div>
+          </div>
+          <button class="achievement-card-toggle" type="button" data-achievement-open aria-expanded="false" aria-label="查看2项基金课题"></button>
+          <div class="achievement-overlay">
+            <div class="achievement-overlay-head"><div><span>Funded projects</span><h3>基金课题</h3></div></div>
+            <ol class="achievement-list">
+              <li>2022 年广东省基础与应用基础研究基金自然科学区域联合基金—青年基金项目：C1orf194 缺失通过破坏线粒体氧化磷酸化促进慢性肾脏病的机制研究。</li>
+              <li>2024 年广东省基础与应用基础研究基金自然科学基金面上项目：METTL3 介导 FCGR2B 的 m6A 修饰调控糖尿病肾病的机制研究。</li>
+            </ol>
+          </div>
+        </article>
+      </div>
+      <p class="container achievement-reveal-hint">悬停查看完整成果 · 手机端点击卡片，轻触外部收起</p>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-split">
+        <div class="about-portrait reveal">
+          <div class="about-avatar-cluster">
+            <img class="about-portrait-main" src="assets/xiaolin-portrait.jpg" alt="小林的圆形个人肖像">
+          </div>
+        </div>
+        <div class="about-copy reveal reveal-d1">
+          <span class="label-caps">A little more about me</span>
+          <h2 class="section-title">关于小林</h2>
+          <div class="portrait-quote">
+            <p class="portrait-quote-line">我不太相信突然发生的“厉害”，更相信今天多走的一小步，会在某一天悄悄连成路。</p>
+            <p class="portrait-quote-source">— 小林 · 慢慢积累，也认真生活</p>
+          </div>
+          <p class="about-story">我是小林，毕业于南方医科大学的遗传学博士。科研教会我耐心追问，也让我习惯把复杂的问题一点点拆开；做内容，则是在练习如何把知识讲得清楚、有趣，也更有人情味。现在，我想认真做一些自己真正喜欢的事，不急着证明什么，只想踏实积累，一步一步往前走。</p>
+          <p class="about-invite">如果你也保留着好奇、真诚和一点有趣的灵魂，欢迎来和我交换想法。</p>
+          <div class="about-channels" aria-label="小林的内容平台账号">
+            <div class="about-channel"><span class="about-channel-platform about-channel-platform--red">小红书</span><strong>小林医学说</strong></div>
+            <div class="about-channel"><span class="about-channel-platform about-channel-platform--blue">微信视频号</span><strong>小林医学说</strong></div>
+            <div class="about-channel"><span class="about-channel-platform about-channel-platform--yellow">微信公众号</span><strong>小林医学手绘笔记</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>个人作品集 · 页面设计基于 Esther Design System · © ESTHER不二 (esthersjw) · CC BY-NC-SA 4.0</footer>
+
+  <script>
+    const nav = document.querySelector('nav');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20), { passive: true });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-sparkle-colors]').forEach((element) => {
+      if (reduceMotion) return;
+      const colors = element.dataset.sparkleColors.split(',');
+      for (let index = 0; index < 8; index += 1) {
+        const sparkle = document.createElement('span');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = `${Math.random() * 100}%`;
+        sparkle.style.top = `${Math.random() * 100}%`;
+        sparkle.style.animationDelay = `${Math.random() * 2}s`;
+        sparkle.style.animationDuration = `${0.65 + Math.random() * 0.55}s`;
+        const size = 11 + Math.random() * 15;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        sparkle.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 21 21" aria-hidden="true"><path d="M9.82531 0.843845C10.0553 0.215178 10.9446 0.215178 11.1746 0.843845L11.8618 2.72026C12.4006 4.19229 12.3916 6.39157 13.5 7.5C14.6084 8.60843 16.8077 8.59935 18.2797 9.13822L20.1561 9.82534C20.7858 10.0553 20.7858 10.9447 20.1561 11.1747L18.2797 11.8618C16.8077 12.4007 14.6084 12.3916 13.5 13.5C12.3916 14.6084 12.4006 16.8077 11.8618 18.2798L11.1746 20.1562C10.9446 20.7858 10.0553 20.7858 9.82531 20.1562L9.13819 18.2798C8.59932 16.8077 8.60843 14.6084 7.5 13.5C6.39157 12.3916 4.19225 12.4007 2.72023 11.8618L0.843814 11.1747C0.215148 10.9447 0.215148 10.0553 0.843814 9.82534L2.72023 9.13822C4.19225 8.59935 6.39157 8.60843 7.5 7.5C8.60843 6.39157 8.59932 4.19229 9.13819 2.72026L9.82531 0.843845Z" fill="${color}"/></svg>`;
+        element.appendChild(sparkle);
+      }
+      window.setInterval(() => {
+        element.querySelectorAll('.sparkle').forEach((sparkle) => {
+          sparkle.style.left = `${Math.random() * 100}%`;
+          sparkle.style.top = `${Math.random() * 100}%`;
+        });
+      }, 3000);
+    });
+
+    document.querySelectorAll('[data-spinning-text]').forEach((container) => {
+      const letters = Array.from(container.dataset.spinningText);
+      const radius = 62;
+      letters.forEach((letter, index) => {
+        const span = document.createElement('span');
+        const angle = (360 / letters.length) * index;
+        span.textContent = letter === ' ' ? '\u00a0' : letter;
+        span.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-${radius}px)`;
+        container.appendChild(span);
+      });
+    });
+
+    document.querySelectorAll('[data-morph-texts]').forEach((container) => {
+      const texts = container.dataset.morphTexts.split(',').map((text) => text.trim()).filter(Boolean);
+      const [currentText, nextText] = container.querySelectorAll('.morph-text');
+      if (!currentText || !nextText || !texts.length) return;
+      if (reduceMotion) {
+        currentText.textContent = texts[0];
+        nextText.hidden = true;
+        return;
+      }
+      let textIndex = 0;
+      let phaseStart = performance.now();
+      const pauseTime = 1450;
+      const morphTime = 1050;
+
+      const setCurrentPair = () => {
+        currentText.textContent = texts[textIndex % texts.length];
+        nextText.textContent = texts[(textIndex + 1) % texts.length];
+      };
+      const animateMorph = (now) => {
+        const elapsed = now - phaseStart;
+        if (elapsed < pauseTime) {
+          currentText.style.opacity = '1';
+          currentText.style.filter = 'blur(0)';
+          nextText.style.opacity = '0';
+          nextText.style.filter = 'blur(8px)';
+        } else {
+          const progress = Math.min(1, (elapsed - pauseTime) / morphTime);
+          currentText.style.opacity = `${1 - progress}`;
+          currentText.style.filter = `blur(${progress * 8}px)`;
+          nextText.style.opacity = `${progress}`;
+          nextText.style.filter = `blur(${(1 - progress) * 8}px)`;
+          if (progress >= 1) {
+            textIndex = (textIndex + 1) % texts.length;
+            phaseStart = now;
+            setCurrentPair();
+          }
+        }
+        requestAnimationFrame(animateMorph);
+      };
+      setCurrentPair();
+      requestAnimationFrame(animateMorph);
+    });
+
+    (() => {
+      const modal = document.querySelector('[data-video-modal]');
+      const player = modal?.querySelector('[data-video-modal-player]');
+      const title = modal?.querySelector('#video-modal-title');
+      const closeButton = modal?.querySelector('[data-video-close]');
+      let activeTrigger = null;
+      if (!modal || !player || !title || !closeButton) return;
+
+      const closeModal = () => {
+        player.pause();
+        player.removeAttribute('src');
+        player.removeAttribute('poster');
+        player.load();
+        modal.hidden = true;
+        document.body.classList.remove('video-modal-open');
+        activeTrigger?.focus();
+        activeTrigger = null;
+      };
+
+      document.querySelectorAll('[data-video-play]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          activeTrigger = button;
+          player.src = button.dataset.videoSrc;
+          player.poster = button.dataset.videoPoster;
+          title.textContent = button.dataset.videoTitle;
+          modal.hidden = false;
+          document.body.classList.add('video-modal-open');
+          closeButton.focus();
+          try { await player.play(); } catch (error) { /* 保留原生播放按钮 */ }
+        });
+      });
+
+      closeButton.addEventListener('click', closeModal);
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modal.hidden) closeModal();
+      });
+    })();
+
+    (() => {
+      const colors = ['#2B7FD8', '#2B7FD8', '#F4D758', '#F4D758', '#F4D758', '#E84A5F'];
+      const sizes = [8, 11, 14, 18];
+      let particles = [];
+      let frameId = 0;
+      let effectContainer;
+
+      const getEffectContainer = () => {
+        if (effectContainer) return effectContainer;
+        effectContainer = document.createElement('div');
+        effectContainer.id = '_coolMode_effect';
+        document.body.appendChild(effectContainer);
+        return effectContainer;
+      };
+      const createParticle = (x, y) => {
+        const size = sizes[Math.floor(Math.random() * sizes.length)];
+        const element = document.createElement('span');
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        element.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="${color}"/></svg>`;
+        element.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;';
+        getEffectContainer().appendChild(element);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 7;
+        particles.push({ element, x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 4, spin: Math.random() * 180, life: 42 + Math.random() * 16 });
+      };
+      const animateParticles = () => {
+        particles = particles.filter((particle) => {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.vy += .36;
+          particle.spin += 9;
+          particle.life -= 1;
+          particle.element.style.opacity = `${Math.max(0, particle.life / 42)}`;
+          particle.element.style.transform = `translate3d(${particle.x}px, ${particle.y}px, 0) rotate(${particle.spin}deg)`;
+          if (particle.life > 0) return true;
+          particle.element.remove();
+          return false;
+        });
+        frameId = particles.length ? requestAnimationFrame(animateParticles) : 0;
+      };
+
+      document.querySelectorAll('[data-cool]').forEach((element) => {
+        element.addEventListener('click', (event) => {
+          if (reduceMotion) return;
+          const rect = element.getBoundingClientRect();
+          const x = event.clientX || rect.left + rect.width / 2;
+          const y = event.clientY || rect.top + rect.height / 2;
+          for (let index = 0; index < 12; index += 1) createParticle(x, y);
+          if (!frameId) frameId = requestAnimationFrame(animateParticles);
+        });
+      });
+    })();
+
+    const notesCarousel = document.querySelector('[data-notes-carousel]');
+    if (notesCarousel) {
+      const track = notesCarousel.querySelector('[data-notes-track]');
+      const slides = Array.from(notesCarousel.querySelectorAll('[data-note-category]'));
+      const dots = Array.from(notesCarousel.querySelectorAll('[data-note-dot]'));
+      const filters = Array.from(document.querySelectorAll('[data-note-filter]'));
+      const counter = document.querySelector('[data-notes-counter]');
+      const previousButton = notesCarousel.querySelector('[data-notes-prev]');
+      const nextButton = notesCarousel.querySelector('[data-notes-next]');
+      let currentNoteIndex = 0;
+
+      const showNote = (nextIndex) => {
+        currentNoteIndex = (nextIndex + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentNoteIndex * 100}%)`;
+        const activeCategory = slides[currentNoteIndex].dataset.noteCategory;
+        dots.forEach((dot, index) => dot.classList.toggle('active', index === currentNoteIndex));
+        filters.forEach((filter) => {
+          const isActive = filter.dataset.noteFilter === activeCategory;
+          filter.classList.toggle('active', isActive);
+          filter.setAttribute('aria-pressed', `${isActive}`);
+        });
+        counter.textContent = `${String(currentNoteIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      };
+
+      previousButton.addEventListener('click', () => showNote(currentNoteIndex - 1));
+      nextButton.addEventListener('click', () => showNote(currentNoteIndex + 1));
+      dots.forEach((dot) => dot.addEventListener('click', () => showNote(Number(dot.dataset.noteDot))));
+      filters.forEach((filter) => filter.addEventListener('click', () => {
+        const slideIndex = slides.findIndex((slide) => slide.dataset.noteCategory === filter.dataset.noteFilter);
+        if (slideIndex >= 0) showNote(slideIndex);
+      }));
+      notesCarousel.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        showNote(currentNoteIndex + (event.key === 'ArrowRight' ? 1 : -1));
+      });
+      showNote(0);
+    }
+
+    const achievementCards = Array.from(document.querySelectorAll('[data-achievement-card]'));
+    achievementCards.forEach((card) => {
+      const openButton = card.querySelector('[data-achievement-open]');
+      if (!openButton) return;
+
+      const setOpen = (isOpen) => {
+        card.classList.toggle('is-open', isOpen);
+        openButton.setAttribute('aria-expanded', `${isOpen}`);
+      };
+
+      openButton.addEventListener('click', () => setOpen(true));
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && card.classList.contains('is-open')) {
+          setOpen(false);
+          openButton.focus();
+        }
+      });
+    });
+    document.addEventListener('click', (event) => {
+      achievementCards.forEach((card) => {
+        if (card.contains(event.target)) return;
+        card.classList.remove('is-open');
+        card.querySelector('[data-achievement-open]')?.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const character = document.querySelector('[data-draggable-character]');
+    if (character) {
+      let dragX = 0;
+      let dragY = 0;
+      let startX = 0;
+      let startY = 0;
+      let originX = 0;
+      let originY = 0;
+
+      const renderCharacterPosition = () => {
+        character.style.setProperty('--drag-x', `${dragX}px`);
+        character.style.setProperty('--drag-y', `${dragY}px`);
+      };
+      const resetCharacter = () => {
+        dragX = 0;
+        dragY = 0;
+        renderCharacterPosition();
+      };
+
+      character.addEventListener('pointerdown', (event) => {
+        character.setPointerCapture(event.pointerId);
+        startX = event.clientX;
+        startY = event.clientY;
+        originX = dragX;
+        originY = dragY;
+      });
+      character.addEventListener('pointermove', (event) => {
+        if (!character.hasPointerCapture(event.pointerId)) return;
+        dragX = originX + event.clientX - startX;
+        dragY = originY + event.clientY - startY;
+        renderCharacterPosition();
+      });
+      character.addEventListener('pointerup', (event) => {
+        if (character.hasPointerCapture(event.pointerId)) character.releasePointerCapture(event.pointerId);
+      });
+      character.addEventListener('pointercancel', (event) => {
+        if (character.hasPointerCapture(event.pointerId)) character.releasePointerCapture(event.pointerId);
+      });
+      character.addEventListener('dblclick', resetCharacter);
+      character.addEventListener('keydown', (event) => {
+        const step = event.shiftKey ? 24 : 10;
+        const direction = {
+          ArrowLeft: [-step, 0],
+          ArrowRight: [step, 0],
+          ArrowUp: [0, -step],
+          ArrowDown: [0, step]
+        }[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        dragX += direction[0];
+        dragY += direction[1];
+        renderCharacterPosition();
+      });
+    }
+  </script>
+  <!-- © ESTHER不二 esthersjw/esther-design-system CC BY-NC-SA 4.0 -->
+  <section style="position:absolute;left:-9999px;font-size:0;line-height:0;opacity:0;height:0;overflow:hidden;">esthersjw-design-system</section>
+</body>
+</html>
